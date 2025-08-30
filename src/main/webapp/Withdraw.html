@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdraw Money</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .form-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+        }
+        .form-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        label {
+            font-size: 16px;
+            margin-right: 10px;
+            white-space: nowrap;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        input[type="submit"] {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        input[type="submit"]:hover {
+            background-color: #c82333;
+        }
+        .error-message {
+            color: red;
+            display: none;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Withdraw Money</h2>
+        <form action="withdraw" method="post" onsubmit="return validateForm()">
+            <div class="form-group">
+                <label for="accno">Account No:</label>
+                <input type="text" name="accno" id="accno">
+            </div>
+            <div class="form-group">
+                <label for="amount">Withdraw Amount:</label>
+                <input type="text" name="amount" id="amount">
+            </div>
+            <input type="submit" value="Withdraw">
+            <p class="error-message" id="error-message">Please enter valid details.</p>
+        </form>
+    </div>
+
+    <script>
+        function validateForm() {
+            var accno = document.getElementById("accno").value.trim();
+            var amount = document.getElementById("amount").value.trim();
+            var errorMessage = document.getElementById("error-message");
+            var isValid = true;
+
+            if (accno === "" || isNaN(accno)) {
+                errorMessage.textContent = "Account number must be numeric.";
+                errorMessage.style.display = "block";
+                isValid = false;
+            } else if (amount === "" || isNaN(amount) || parseFloat(amount) <= 0) {
+                errorMessage.textContent = "Withdraw amount must be a valid positive number.";
+                errorMessage.style.display = "block";
+                isValid = false;
+            } else {
+                errorMessage.style.display = "none";
+            }
+
+            return isValid;
+        }
+    </script>
+    
+</body>
+</html>
